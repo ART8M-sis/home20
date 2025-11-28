@@ -4,95 +4,65 @@
 #include <iostream>
 #include <string>
 #include <windows.h>
+
 using namespace std;
 
-class Transport {
+class HomePet {
 protected:
-    string brand;
-public:
-    Transport(const string& b) : brand(b) {}
-
-    virtual void display() const {
-        cout << "Transport: " << brand << endl;
-    }
-};
-
-class Car : public Transport {
-private:
-    int doors;
-public:
-    Car(const string& b, int d) : Transport(b), doors(d) {}
-
-    void display() const override {
-        cout << "Car: " << brand << ", Doors: " << doors << endl;
-    }
-};
-
-
-class Engine {
-private:
-    int power;
-public:
-    Engine(int p) : power(p) {}
-
-    void start() const {
-        cout << "Engine started with " << power << " HP" << endl;
-    }
-};
-
-class Vehicle {
-private:
-    string model;
-    Engine engine;
-public:
-    Vehicle(const string& m, int enginePower) : model(m), engine(enginePower) {}
-
-    void operate() const {
-        cout << "Vehicle " << model << " - ";
-        engine.start();
-    }
-};
-
-
-class Driver {
-private:
     string name;
 public:
-    Driver(const string& n) : name(n) {}
+    HomePet(const string& n) : name(n) {}
 
-    string getName() const {
-        return name;
+    virtual void display() const {
+        cout << "Домашня тварина: " << name << endl;
     }
 };
 
-class Taxi {
+class Dog : public HomePet {
 private:
-    string number;
-    Driver* driver;  // Агрегація
+    string breed;
 public:
-    Taxi(const string& num, Driver* drv) : number(num), driver(drv) {}
+    Dog(const string& n, const string& b) : HomePet(n), breed(b) {}
 
-    void info() const {
-        cout << "Taxi " << number << " driven by " << driver->getName() << endl;
+    void display() const override {
+        cout << "Собака: " << name << ", порода: " << breed << endl;
     }
 };
 
-int main(){
+class Cat : public HomePet {
+private:
+    string color;
+public:
+    Cat(const string& n, const string& c) : HomePet(n), color(c) {}
+
+    void display() const override {
+        cout << "Кішка: " << name << ", колір: " << color << endl;
+    }
+};
+
+class Parrot : public HomePet {
+private:
+    int vocabulary;
+public:
+    Parrot(const string& n, int vocab) : HomePet(n), vocabulary(vocab) {}
+
+    void display() const override {
+        cout << "Папуга: " << name << ", словниковий запас: " << vocabulary << " слів" << endl;
+    }
+};
+
+int main() {
     SetConsoleOutputCP(1251);
     SetConsoleCP(1251);
 
-    cout << "НАСЛІДУВАННЯ" << endl;
-    Car car("Toyota", 4);
-    car.display();
+    Dog dog("Рекс", "Вівчарка");
+    dog.display();
 
-    cout << "\nКОМПОЗИЦІЯ" << endl;
-    Vehicle vehicle("Sedan", 150);
-    vehicle.operate();
+    Cat cat("Мурка", "сірий");
+    cat.display();
 
-    cout << "\nАГРЕГАЦІЯ" << endl;
-    Driver driver("John Doe");
-    Taxi taxi("AB1234", &driver);
-    taxi.info();
+    Parrot parrot("Кеша", 50);
+    parrot.display();
 }
 
 // Запуск программы: CTRL+F5 или меню "Отладка" > "Запуск без отладки"
